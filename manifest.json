@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "QuickFill - Google Forms Autofill",
+  "version": "1.0",
+  "description": "Automatically fills Google Forms with your predefined personal and academic details instantly.",
+  "icons": {
+    "16": "autofill.png",
+    "48": "autofill.png",
+    "128": "autofill.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto-Fill Google Form",
+    "default_icon": "autofill.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://docs.google.com/forms/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
